@@ -1,13 +1,176 @@
-body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 40em; margin: 2em auto; padding: 0 1em; color: #222; }
-header { margin-bottom: 2em; }
-header a { font-size: 1.5em; text-decoration: none; color: #000; }
-header p { margin: 0.25em 0 0; color: #666; }
-article { margin: 2em 0; }
-article h1, article h2 { margin: 0 0 0.25em; }
-article time { color: #888; font-size: 0.9em; }
-article p { margin: 0.75em 0; }
-footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid #ddd; color: #666; }
-a { color: #174479; }
-code { background: #f4f4f4; padding: 0.1em 0.3em; border-radius: 3px; }
-table { border-collapse: collapse; width: 100%; margin: 1em 0; }
-th, td { border: 1px solid #ddd; padding: 0.4em 0.6em; text-align: left; vertical-align: top; }
+:root {
+  --text: #1a1a1a;
+  --muted: #555;
+  --faint: #888;
+  --link: #1a5fad;
+  --accent: #1a5fad;
+  --border: #e0e0e0;
+  --bg: #f7f9fc;
+  --header-bg: #fff;
+  --code-bg: #eef2f7;
+  --table-head: #e8eef6;
+}
+
+body:has(#theme:checked) {
+  --text: #e8e8e8;
+  --muted: #aaa;
+  --faint: #777;
+  --link: #6eb0ff;
+  --accent: #6eb0ff;
+  --border: #333;
+  --bg: #121418;
+  --header-bg: #1a1d23;
+  --code-bg: #2a2e36;
+  --table-head: #22262e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  max-width: 38em;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  color: var(--text);
+  background: var(--bg);
+  transition: background 0.2s, color 0.2s;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+header a.site {
+  font-size: 1.3rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  color: var(--text);
+}
+
+header a.site:hover { color: var(--accent); }
+
+header .tagline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.theme-toggle {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  user-select: none;
+  font-size: 1.25rem;
+  color: var(--muted);
+  background: transparent;
+  transition: background 0.15s, color 0.15s;
+}
+
+.theme-toggle:hover {
+  background: var(--code-bg);
+  color: var(--accent);
+}
+
+#theme { display: none; }
+
+.theme-toggle .sun { display: none; }
+.theme-toggle .moon { display: inline; }
+
+body:has(#theme:checked) .theme-toggle .moon { display: none; }
+body:has(#theme:checked) .theme-toggle .sun { display: inline; color: #f0c040; }
+
+article { margin: 2.25rem 0; }
+
+article h1 {
+  font-size: 1.7rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0 0 0.35rem;
+}
+
+article h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+
+article h2 a { text-decoration: none; color: inherit; }
+article h2 a:hover { color: var(--accent); }
+
+article time {
+  display: block;
+  color: var(--faint);
+  font-size: 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+article p { margin: 0.85rem 0; }
+article li { margin: 0.35rem 0; }
+
+footer {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+a { color: var(--link); }
+a:hover { text-decoration-thickness: 2px; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.88em;
+  background: var(--code-bg);
+  padding: 0.12em 0.3em;
+  border-radius: 4px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.25rem 0;
+  font-size: 0.88rem;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th { background: var(--table-head); font-weight: 600; }
+
+@media (max-width: 480px) {
+  body { padding: 1.5rem 1rem 3rem; }
+  article h1 { font-size: 1.45rem; }
+}
