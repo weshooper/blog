@@ -1,0 +1,13 @@
+body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 40em; margin: 2em auto; padding: 0 1em; color: #222; }
+header { margin-bottom: 2em; }
+header a { font-size: 1.5em; text-decoration: none; color: #000; }
+header p { margin: 0.25em 0 0; color: #666; }
+article { margin: 2em 0; }
+article h1, article h2 { margin: 0 0 0.25em; }
+article time { color: #888; font-size: 0.9em; }
+article p { margin: 0.75em 0; }
+footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid #ddd; color: #666; }
+a { color: #174479; }
+code { background: #f4f4f4; padding: 0.1em 0.3em; border-radius: 3px; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #ddd; padding: 0.4em 0.6em; text-align: left; vertical-align: top; }
