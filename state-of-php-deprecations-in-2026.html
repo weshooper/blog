@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>State of PHP deprecations in 2026 — Wes Hooper</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="/">Wes Hooper</a>
+    <p>Geek. Minimalist.</p>
+  </header>
+  <main>
+    <article>
+      <h1>State of PHP deprecations in 2026</h1>
+      <time datetime="2026-02-04">4 February 2026</time>
+      <p>At <a href="http://www.fusionspim.com">work</a> we’ve recently had a couple of code review discussions on PHP’s traditional <code class="prettyprint">@deprecated</code> documentation tag, versus the newer <code class="prettyprint">#[Deprecated]</code> language-feature attribute.</p> <p>For non-technical readers, this means the team care greatly about attention to detail and keeping up with modern standards. You may also make your excuses now, we’re going deep here…</p> <p>Since it’s 2026 (again, I know I’ve mentioned it twice now, how did this happen?) let’s get straight to it, and paste in the results of five minutes with an AI chatbot:</p> <table><thead> <tr> <th>Aspect</th> <th><code class="prettyprint">@deprecated</code></th> <th><code class="prettyprint">#[Deprecated]</code></th> </tr> </thead><tbody> <tr> <td>Purpose</td> <td>Documents deprecation for IDEs, tools, and docs</td> <td>Marks elements as deprecated</td> </tr> <tr> <td>Introduction</td> <td>All versions</td> <td>8.4, enhanced in 8.5</td> </tr> <tr> <td>Applies To</td> <td>Classes<br>Interfaces<br>Traits<br>Functions<br>Methods<br>Properties<br>Global constants<br><del>Class constants</del><br><del>Enum cases</del><br><del>Parameters</del></td> <td><del>Classes</del><br><del>Interfaces</del><br>Traits (8.5)<br>Functions<br>Methods<br><del>Properties</del><br>Global constants (8.5)<br>Class constants<br>Enum cases<br><del>Parameters</del></td> </tr> <tr> <td>Optional parameters</td> <td>Semantic version and description</td> <td><code class="prettyprint">message</code> and <code class="prettyprint">since</code> strings</td> </tr> <tr> <td>Runtime notice</td> <td>No</td> <td>Yes</td> </tr> <tr> <td>Reflection support</td> <td>No</td> <td>Yes</td> </tr> <tr> <td>PhpStorm support</td> <td>Warnings, strikethrough</td> <td>Warnings, partial strikethrough</td> </tr> <tr> <td>VS Code support</td> <td>Intelephense diagnostics</td> <td>Intelephense diagnostics</td> </tr> </tbody></table> <p>Twenty-five minutes of editing later…</p> <p>Lots to consider, isn’t there? It’s almost, but not quite, down to personal preference at this stage (assuming PHP 8.5).</p> <p>But personal preference <a href="https://www.youtube.com/watch?v=2Gkiw7zpULo">doth butter no parsnips</a> when a team is working on a project together. Shared standards and automated tooling are a must.</p> <p>The <a href="https://wiki.php.net/rfc/deprecated_traits">addition of traits in 8.5</a> built on <a href="https://wiki.php.net/rfc/deprecated_attribute">decent foundations from 8.4</a>. But… it’s not uncommon for us to deprecate a class or interface, and there’s not even an RFC for that.</p> <p>So, clearly <code class="prettyprint">#[Deprecated]</code> is the future, but it’s not quite ready yet. And if you need/want runtime notices or reflection support, I’d probably be considering a hybrid approach.</p> <p>There’s also the issue of IDE support. I started writing this post, expecting that’d be the main problem. Our company standard is PhpStorm, which doesn’t fully strikethrough deprecated elements — kind of the main point, I know. But that’ll likely get fixed before the language implements <code class="prettyprint">#[Deprecated]</code> completely.</p> <p><code class="prettyprint">@deprecated</code> it is then.</p> <p>—-</p> <p><em>Are you a joyfully curious Laravel developer?<br> If you care about the details (and I assume you do, having just read all that about deprecation!) <a href="http://www.fusionspim.com/jobs">my company is hiring</a>…</em></p>
+    </article>
+  </main>
+  <footer>
+    <a href="/">Home</a> | <a href="https://x.com/weshooper">@weshooper</a>
+  </footer>
+</body>
+</html>
